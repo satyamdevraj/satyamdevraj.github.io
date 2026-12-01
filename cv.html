@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satyam Raj | Curriculum Vitae</title>
+    <link rel="icon" href="favicon.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f1929;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 5%;
+            background: #15243a;
+            border-bottom: 1px solid #34465e;
+        }
+
+        h2 {
+            margin: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+        }
+
+        .back {
+            background: #334155;
+        }
+
+        .cv-container {
+            width: 95%;
+            max-width: 1100px;
+            margin: 20px auto;
+            animation: fadeIn 0.8s ease;
+        }
+
+        iframe {
+            width: 100%;
+            height: 85vh;
+            border: none;
+            border-radius: 12px;
+            background: white;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Satyam Raj — CV</h2>
+
+        <div>
+            <a href="index.html" class="btn back">
+                Back to Portfolio
+            </a>
+
+            <a href="Satyam_Raj_Resume.pdf"
+               download="Satyam_Raj_Resume.pdf"
+               class="btn">
+                Download CV
+            </a>
+        </div>
+    </header>
+
+    <div class="cv-container">
+        <iframe src="Satyam_Raj_Resume.pdf"
+                title="Satyam Raj CV">
+        </iframe>
+
+        <p>
+            <a href="Satyam_Raj_Resume.pdf"
+               target="_blank"
+               style="color: #93c5fd;">
+                Open PDF directly if preview is unavailable
+            </a>
+        </p>
+    </div>
+
+</body>
+</html>
