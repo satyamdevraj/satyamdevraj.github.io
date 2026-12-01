@@ -13,11 +13,27 @@
         }
 
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0f1929;
-            color: white;
-        }
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #142b48;
+    transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+    background: #0f1929;
+    color: white;
+}
+
+body header {
+    background: #ffffff;
+    border-bottom: 1px solid #d1d5db;
+}
+
+body.dark header {
+    background: #15243a;
+    border-bottom: 1px solid #34465e;
+}
 
         header {
             display: flex;
@@ -113,6 +129,15 @@
             </a>
         </p>
     </div>
+<script>
+    function applyTheme() {
+        const theme = localStorage.getItem("theme");
+        document.body.classList.toggle("dark", theme === "dark");
+    }
 
+    applyTheme();
+
+    window.addEventListener("storage", applyTheme);
+</script>
 </body>
 </html>
