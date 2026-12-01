@@ -1,143 +1,54 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Satyam Raj | Curriculum Vitae</title>
-    <link rel="icon" href="favicon.png">
-
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script>
+        function syncTheme() {
+            try {
+                document.documentElement.dataset.theme =
+                    localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+            } catch (e) {}
+        }
+        syncTheme();
+        window.addEventListener('pageshow', syncTheme);
+        window.addEventListener('storage', function (event) {
+            if (event.key === 'theme' || event.key === null) syncTheme();
+        });
+    </script>
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #142b48;
-    transition: background 0.3s, color 0.3s;
-}
-
-body.dark {
-    background: #0f1929;
-    color: white;
-}
-
-body header {
-    background: #ffffff;
-    border-bottom: 1px solid #d1d5db;
-}
-
-body.dark header {
-    background: #15243a;
-    border-bottom: 1px solid #34465e;
-}
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            padding: 20px 5%;
-            background: #15243a;
-            border-bottom: 1px solid #34465e;
-        }
-
-        h2 {
-            margin: 0;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 20px;
-            border-radius: 8px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: #1d4ed8;
-            transform: translateY(-3px);
-        }
-
-        .back {
-            background: #334155;
-        }
-
-        .cv-container {
-            width: 95%;
-            max-width: 1100px;
-            margin: 20px auto;
-            animation: fadeIn 0.8s ease;
-        }
-
-        iframe {
-            width: 100%;
-            height: 85vh;
-            border: none;
-            border-radius: 12px;
-            background: white;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        :root { color-scheme: light; --bg:#f3f7fc; --panel:#fff; --ink:#142b48; --muted:#43566e; --accent:#1859a8; --line:#d7e2ef; }
+        :root[data-theme="dark"] { color-scheme:dark; --bg:#0d192b; --panel:#172940; --ink:#edf4ff; --muted:#b4c5dc; --accent:#8bbcff; --line:#344a65; }
+        * { box-sizing:border-box; }
+        body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 system-ui,sans-serif; }
+        header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:18px 6%; background:var(--panel); border-bottom:1px solid var(--line); }
+        h1 { margin:0; font-size:clamp(22px,3.5vw,30px); }
+        .actions { display:flex; gap:10px; flex-wrap:wrap; }
+        .btn { display:inline-block; padding:11px 17px; border:1px solid var(--accent); border-radius:8px; background:var(--accent); color:var(--bg); font-weight:650; text-decoration:none; transition:transform .2s,filter .2s; }
+        .back { background:transparent; color:var(--accent); }
+        .btn:hover { transform:translateY(-2px); filter:brightness(.95); }
+        .btn:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+        main { max-width:1000px; width:94%; margin:24px auto 40px; animation:rise .45s ease both; }
+        p { color:var(--muted); margin:0 0 16px; }
+        .cv-preview { display:block; width:100%; height:auto; background:#fff; border-radius:8px; border:1px solid var(--line); box-shadow:0 10px 34px #0002; }
+        @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+        @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
     </style>
 </head>
-
 <body>
-
     <header>
-        <h2>Satyam Raj — CV</h2>
-
-        <div>
-           <a href="index.html" class="btn back">
-    Back to Portfolio
-</a>
-
-            <a href="Satyam_Raj_Resume.pdf"
-               download="Satyam_Raj_Resume.pdf"
-               class="btn">
-                Download CV
-            </a>
+        <h1>Satyam Raj — CV</h1>
+        <div class="actions">
+            <a class="btn back" href="./" target="_self">Back to Portfolio</a>
+            <a class="btn" href="Satyam_Raj_Resume.pdf" download="Satyam_Raj_Resume.pdf" target="_self">Download CV</a>
         </div>
     </header>
-
-    <div class="cv-container">
-        <iframe src="Satyam_Raj_Resume.pdf"
-                title="Satyam Raj CV">
-        </iframe>
-
-        <p>
-            <a href="Satyam_Raj_Resume.pdf"
-               target="_blank"
-               style="color: #93c5fd;">
-                Open PDF directly if preview is unavailable
-            </a>
-        </p>
-    </div>
-<script>
-    function applyTheme() {
-        const theme = localStorage.getItem("theme");
-        document.body.classList.toggle("dark", theme === "dark");
-    }
-
-    applyTheme();
-
-    window.addEventListener("storage", applyTheme);
-</script>
+    <main>
+        <p>Curriculum vitae · Original PDF available for download.</p>
+        <img class="cv-preview" src="cv-preview.png" alt="Satyam Raj's curriculum vitae. Download the original PDF for selectable text and full details." width="1667" height="2358">
+    </main>
 </body>
 </html>
